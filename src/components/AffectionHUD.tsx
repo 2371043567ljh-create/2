@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { CharacterId } from '../types';
 import { CHARACTERS } from '../data/characters';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, Eye, EyeOff, Heart } from 'lucide-react';
 
 interface AffectionHUDProps {
   affection: Record<CharacterId, number>;
@@ -21,6 +21,7 @@ export const AffectionHUD: React.FC<AffectionHUDProps> = ({
   onOpenDossier,
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
 
   // Target character to highlight in single view
   const targetId: CharacterId =
@@ -35,7 +36,7 @@ export const AffectionHUD: React.FC<AffectionHUDProps> = ({
   const totalScore = (Object.values(affection) as number[]).reduce((sum, v) => sum + v, 0);
   const playerLevel = Math.max(1, Math.floor(totalScore / 25));
 
-  // Render Minecraft styled pixel hearts (10 hearts max)
+  // Render Minecraft styled pixel hearts (5 hearts max)
   const renderPixelHearts = (score: number, maxScore: number = 100) => {
     const totalHearts = 5;
     const filledHearts = Math.min(totalHearts, Math.max(0, Math.round((score / maxScore) * totalHearts)));
@@ -59,6 +60,35 @@ export const AffectionHUD: React.FC<AffectionHUDProps> = ({
     );
   };
 
+  // If minimized / hidden by user
+  if (isHidden) {
+    return (
+      <div className="absolute top-3 right-3 z-30 flex flex-col items-end pointer-events-auto select-none space-y-1.5">
+        {/* Floating Recent Gain Alert */}
+        {recentGain && (
+          <div className="px-3 py-1.5 bg-black/90 border-2 border-yellow-400 text-yellow-300 text-xs font-mc flex items-center space-x-2 animate-bounce shadow-[3px_3px_0_rgba(0,0,0,0.8)]">
+            <span className="text-rose-400 font-bold">♥ +{recentGain.amount}</span>
+            <span>[{CHARACTERS[recentGain.characterId].name}] 好感度上升!</span>
+          </div>
+        )}
+
+        {/* Compact Toggle Pill */}
+        <button
+          onClick={() => setIsHidden(false)}
+          className="bg-black/85 hover:bg-black text-stone-200 hover:text-white px-3 py-1.5 border-2 border-stone-600 hover:border-yellow-400 text-xs font-mc shadow-[3px_3px_0_rgba(0,0,0,0.8)] flex items-center space-x-2 transition-all cursor-pointer transform hover:scale-105"
+          title="点击展开好感羁绊状态"
+        >
+          <Heart size={13} className="text-rose-500 fill-rose-500 animate-pulse" />
+          <span className="text-yellow-400 font-bold">好感羁绊</span>
+          <span className="bg-[#22c55e] text-black text-[10px] px-1.5 py-0.5 font-pixel font-bold">
+            LVL {playerLevel}
+          </span>
+          <Eye size={12} className="text-stone-400 hover:text-white" />
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="absolute top-3 right-3 z-30 flex flex-col items-end pointer-events-auto select-none space-y-2">
       {/* Floating Recent Gain Alert */}
@@ -72,7 +102,7 @@ export const AffectionHUD: React.FC<AffectionHUDProps> = ({
       )}
 
       {/* Main Immersive HUD Box */}
-      <div className="bg-black/80 p-3 sm:p-4 border-4 border-[#333333] shadow-2xl backdrop-blur-sm w-[280px] sm:w-[300px]">
+      <div className="bg-black/85 p-3 sm:p-4 border-4 border-[#333333] shadow-2xl backdrop-blur-sm w-[280px] sm:w-[300px]">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-stone-700/80 pb-2 mb-2">
           <div className="text-yellow-400 font-bold font-mc text-xs uppercase tracking-wider flex items-center space-x-1.5">
@@ -92,6 +122,14 @@ export const AffectionHUD: React.FC<AffectionHUDProps> = ({
               title={isExpanded ? '收起列表' : '展开全员'}
             >
               {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+            </button>
+            <button
+              onClick={() => setIsHidden(true)}
+              className="bg-[#3a3a3a] hover:bg-red-950/80 text-stone-200 hover:text-red-300 px-1.5 py-0.5 border border-[#111111] text-[10px] font-mc uppercase transition-colors cursor-pointer flex items-center space-x-0.5"
+              title="隐藏好感状态 (避免遮挡视野)"
+            >
+              <EyeOff size={11} />
+              <span>隐藏</span>
             </button>
           </div>
         </div>
