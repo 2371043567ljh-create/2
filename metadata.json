@@ -1,0 +1,6 @@
+{
+  "name": "Minecraft: 方块之恋 · 终末之诗 (Minecraft Pixel Visual Novel)",
+  "description": "《我的世界》主题像素互动视觉小说游戏。包含五位可攻略角色（陈春池、虞亚岚、梁锦浩、方佳璐、吴露亚）、五幕史诗主线、好感度系统、分支抉择、多结局与C418风格氛围音效。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
