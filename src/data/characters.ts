@@ -54,8 +54,8 @@ export const CHARACTERS: Record<CharacterId, Character> = {
   },
   fang: {
     id: 'fang',
-    name: '方佳璐',
-    pinyinName: 'Fang Jialu',
+    name: '吴露亚',
+    pinyinName: 'Wu Luya',
     gender: '女',
     role: '钻石圣骑士 (Diamond Paladin)',
     title: '破晓之刃 · 庇护骑士长',
@@ -71,8 +71,8 @@ export const CHARACTERS: Record<CharacterId, Character> = {
   },
   wu: {
     id: 'wu',
-    name: '吴露亚',
-    pinyinName: 'Wu Luya',
+    name: '方佳璐',
+    pinyinName: 'Fang Jialu',
     gender: '女',
     role: '洞穴探险家 (Cave Explorer)',
     title: '地心寻宝者 · 繁花矿工',

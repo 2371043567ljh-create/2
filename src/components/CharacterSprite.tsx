@@ -421,7 +421,7 @@ export const CharacterSprite: React.FC<CharacterSpriteProps> = ({
         );
 
       case 'fang':
-        // 方佳璐 - 钻石圣骑士 (Diamond Paladin, Full Diamond Armor, Brunette Hair, Broadsword)
+        // 吴露亚 - 钻石圣骑士 (Diamond Paladin, Full Diamond Armor, Brunette Hair, Broadsword)
         return (
           <svg
             viewBox="0 0 160 220"
@@ -554,7 +554,7 @@ export const CharacterSprite: React.FC<CharacterSpriteProps> = ({
         );
 
       case 'wu':
-        // 吴露亚 - 洞穴探险家 (Cave Explorer, Giant Backpack, Miner Helmet with Glow Berry Lamp, Dusty Face)
+        // 方佳璐 - 洞穴探险家 (Cave Explorer, Giant Backpack, Miner Helmet with Glow Berry Lamp, Dusty Face)
         return (
           <svg
             viewBox="0 0 160 220"
